@@ -2408,6 +2408,63 @@ sub get_reg_control_config {
                 }
             },            
 
+            'PCIE_BLCG' => {
+                'description' => 'PCIE BLCG Control',
+                'registers'   => 
+                {
+                    'NV_XPL_SHARED_PL_PAD_CTL_PRI_XPL_XCLK_CG' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 'whole',
+                        'enable_value'   => 0x42,
+                        'disable_value'  => 0x00,
+                    }
+                }
+            },
+            
+
+            'PCIE_SLCG' => {
+                'description' => 'PCIE SLCG Control',
+                'registers'   => 
+                {
+                    'NV_XPL_SHARED_DL_TX_PRI_XPL_DL_TX_XCLK_CG1' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => '7:1',
+                        'enable_value'   => 0x00,
+                        'disable_value'  => 0x7f,
+                    },
+                    'NV_XPL_SHARED_DL_RX_PRI_XPL_DL_RX_XCLK_CG1' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => '6:1',
+                        'enable_value'   => 0x00,
+                        'disable_value'  => 0x3f,
+                    },
+                    'NV_XPL_SHARED_DL_TL_TX_IF_PRI_XPL_DL_TL_TX_IF_XCLK_CG1' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => '3:1',
+                        'enable_value'   => 0x00,
+                        'disable_value'  => 0x7,
+                    },
+                    'NV_XPL_SHARED_PL_PAD_CTL_PRI_XPL_XCLK_CG1' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => '9:1',
+                        'enable_value'   => 0x00,
+                        'disable_value'  => 0x1ff,
+                    },
+                    'NV_XPL_SHARED_PL_LANES_PRI_XPL_PL_LANES_XCLK_CG1' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => '11:1',
+                        'enable_value'   => 0x000,
+                        'disable_value'  => 0x7ff,
+                    }
+                }
+            },
+
             'ELCG_GR' => {
                 'description' => 'GR Control',
                 'registers'   => 
@@ -3216,6 +3273,285 @@ sub get_reg_control_config {
                         'bit_position'   => "whole",
                         'enable_value'   => 0x22582245,
                         'disable_value'  => 0x22000040,
+                    }
+                }
+            },
+
+            'NVLINK_BLCG_0' => {
+                'description' => 'NVLINK BLCG 0 Control',
+                'registers'   => 
+                {
+                    'NV_NVLPW_CTRL_CG_BLCG_0' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 0,
+                        'enable_value'   => 0x0,
+                        'disable_value'  => 0x1,
+                    }
+                }
+            },
+            
+
+            'NVLINK_SLCG_0' => {
+                'description' => 'NVLINK SLCG 0 Control',
+                'registers'   => 
+                {
+                    'NV_NVLPW_TREX_CG1_0' => 
+                    [
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 0,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 1,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        }
+                    ],
+                    'NV_NVLPW_TLW_CTRL_CG1_0' => 
+                    [
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 0,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 1,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 2,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        }
+                    ],
+                    'NV_NVLPW_RLW_CTRL_CG1_0' => 
+                    [
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 0,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 1,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 2,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 3,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 4,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 5,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 31,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        }
+                    ],
+                    'NV_NVLPW_MVB_TX_MVB_TX_CG1_0' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 0,
+                        'enable_value'   => 0x0,
+                        'disable_value'  => 0x1,
+                    },
+                    'NV_NVLPW_MVB_RX_MVB_RX_CG1_0' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 0,
+                        'enable_value'   => 0x0,
+                        'disable_value'  => 0x1,
+                    }
+                }
+            },
+            
+
+            'NVLINK_BLCG_ALL' => {
+                'description' => 'NVLINK BLCG ALL Control',
+                'registers'   => 
+                {
+                    'NV_NVLPW_CTRL_CG_BLCG_ALL' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 0,
+                        'enable_value'   => 0x0,
+                        'disable_value'  => 0x1,
+                    },
+                    'NV_GIN_PRI_GIN_CG_ALL' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 6,
+                        'enable_value'   => 0x1,
+                        'disable_value'  => 0x0,
+                    },
+                        
+                    
+                }
+            },
+            
+
+            'NVLINK_SLCG_ALL' => {
+                'description' => 'NVLINK SLCG ALL Control',
+                'registers'   => 
+                {
+                    'NV_NVLPW_TREX_CG1_ALL' => 
+                    [
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 0,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 1,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        }
+                    ],
+                    'NV_NVLPW_TLW_CTRL_CG1_ALL' => 
+                    [
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 0,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 1,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 2,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        }
+                    ],
+                    'NV_NVLPW_RLW_CTRL_CG1_ALL' => 
+                    [
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 0,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 1,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 2,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 3,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 4,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 5,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 31,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        }
+                    ],
+                    'NV_NVLPW_MVB_TX_MVB_TX_CG1_ALL' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 0,
+                        'enable_value'   => 0x0,
+                        'disable_value'  => 0x1,
+                    },
+                    'NV_NVLPW_MVB_RX_MVB_RX_CG1_ALL' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 0,
+                        'enable_value'   => 0x0,
+                        'disable_value'  => 0x1,
+                    },
+                    'NV_GIN_PRI_GIN_CG1_ALL' => 
+                    [
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 0,
+                            'enable_value'   => 0x1,
+                            'disable_value'  => 0x0,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 1,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        },
+                        {
+                            'group'          => 'control',
+                            'bit_position'   => 2,
+                            'enable_value'   => 0x0,
+                            'disable_value'  => 0x1,
+                        }
+                    ],
+                    'NV_PERF_PMMROUTER_PERFMON_CG2_SECURE' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 31,
+                        'enable_value'   => 0x0,
+                        'disable_value'  => 0x1,
+                    },
+                    'NV_PERF_PMMROUTER_PROFILING_CG2_SECURE' => 
+                    {
+                        'group'          => 'control',
+                        'bit_position'   => 31,
+                        'enable_value'   => 0x0,
+                        'disable_value'  => 0x1,
                     }
                 }
             }

@@ -48,6 +48,13 @@
 #           Write now accepts 3 values (MANT BEFORE AFTER) or 4 values
 #           (EXP MANT BEFORE AFTER). Read/list always display EXP.
 #
+# Version 2.1.4 - 2026-10-30
+#   [Added] Matching column in BLCG/SLCG readback CSV (Yes/No/Check) comparing
+#           POR value against readback value.
+#   [Added] PCIE_BLCG, PCIE_SLCG, NVLINK_BLCG_0, NVLINK_SLCG_0,
+#           NVLINK_BLCG_ALL, NVLINK_SLCG_ALL controls for gr15x
+#           (same registers as gr10x).
+#
 # Version 2.1.3 - 2026-06-26
 #   [Added] General BLCG/SLCG readback export from blcg.sh/slcg.sh into CSV.
 #
@@ -680,14 +687,14 @@ if($help){
 
     blcgRead        -- Read BLCG registers listed in blcg.sh and export to CSV
                     -- Optional args: [input_sh] [output_csv]
-                    -- CSV columns: register name, bits, POR value, readback value, whole value
+                    -- CSV columns: register name, bits, POR value, readback value, whole value, Comment, Matching
                     -- Examples:
                        • --Feature blcgRead
                        • --Feature blcgRead --args blcg.sh my_blcg.csv
 
     slcgRead        -- Read SLCG registers listed in slcg.sh and export to CSV
                     -- Optional args: [input_sh] [output_csv]
-                    -- CSV columns: register name, bits, POR value, readback value, whole value
+                    -- CSV columns: register name, bits, POR value, readback value, whole value, Comment, Matching
                     -- Examples:
                        • --Feature slcgRead
                        • --Feature slcgRead --args slcg.sh my_slcg.csv
@@ -1094,7 +1101,7 @@ sub regTestFromJson
 #   $input_file - Optional shell script path (default: blcg.sh next to lpe.pl)
 #   $output_csv - Optional CSV path (default: <chip>_blcg_readback.csv)
 # Output CSV columns:
-#   register name, bits, POR value, readback value, whole value
+#   register name, bits, POR value, readback value, whole value, Comment, Matching
 ################################################################################
 sub blcgRead
 {
@@ -1114,7 +1121,7 @@ sub blcgRead
 #   $input_file - Optional shell script path (default: slcg.sh next to lpe.pl)
 #   $output_csv - Optional CSV path (default: <chip>_slcg_readback.csv)
 # Output CSV columns:
-#   register name, bits, POR value, readback value, whole value
+#   register name, bits, POR value, readback value, whole value, Comment, Matching
 ################################################################################
 sub slcgRead
 {
@@ -1142,7 +1149,7 @@ sub _clockGatingRead
         or die "Cannot use CSV: " . Text::CSV->error_diag();
 
     open my $fh_csv, '>', $output_csv or die "Could not open '$output_csv' $!";
-    $csv->print($fh_csv, ['register name', 'bits', 'POR value', 'readback value', 'whole value']);
+    $csv->print($fh_csv, ['register name', 'bits', 'POR value', 'readback value', 'whole value', 'Comment', 'Matching']);
 
     my $total = scalar(@checks);
     my $idx = 0;
@@ -1156,10 +1163,14 @@ sub _clockGatingRead
         my $whole_raw = regRdBar($gpu_id, "0", $check->{'address'});
         my $whole_int = hex($whole_raw);
         my $whole_value = sprintf("0x%08X", $whole_int);
+        my $comment = ($whole_value =~ /^0xBADF/i)
+                    ? "0xbadf value found, cannot be read, please manually check"
+                    : "";
 
         my ($mode, $high, $low, $mask, $width) = _parseBitPosition($check->{'bits'});
         my $readback_int = ($whole_int >> $low) & ((1 << $width) - 1);
         my $readback_value = sprintf("0x%X", $readback_int);
+        my $matching = _matchPorValue($check->{'por_value'}, $readback_int, $comment);
 
         $csv->print($fh_csv, [
             $check->{'register_name'},
@@ -1167,20 +1178,55 @@ sub _clockGatingRead
             $check->{'por_value'},
             $readback_value,
             $whole_value,
+            $comment,
+            $matching,
         ]);
 
-        print sprintf("[%d/%d] %-70s bits %-8s POR %-4s readback %-4s whole %s\n",
+        print sprintf("[%d/%d] %-70s bits %-8s POR %-4s readback %-4s whole %s match %-5s%s\n",
                       $idx,
                       $total,
                       $check->{'register_name'},
                       $check->{'bits'},
                       $check->{'por_value'},
                       $readback_value,
-                      $whole_value);
+                      $whole_value,
+                      $matching,
+                      $comment ? " [$comment]" : "");
     }
 
     close $fh_csv or die "Could not close '$output_csv' $!";
     print colored("[DONE]", "green") . " Exported $total $cg_type readback rows to $output_csv\n";
+}
+
+################################################################################
+# _matchPorValue - Compare POR value against the readback bit field value
+################################################################################
+# Purpose: Decide the Matching column value for one clock gating check
+# Args:
+#   $por_value    - POR value string from the shell script (e.g. '0x1', 'NA')
+#   $readback_int - Extracted bit field value as an integer
+#   $comment      - Comment text, non-empty when the register is unreadable
+# Returns: 'Yes' when values match, 'No' when they differ, 'Check' when the
+#          register could not be read or no POR value is defined
+# Note: Comparison is numeric because POR values and readback values may use
+#       different hex letter casing (e.g. '0xf' vs '0xF').
+################################################################################
+sub _matchPorValue
+{
+    my ($por_value, $readback_int, $comment) = @_;
+
+    return 'Check' if $comment ne '';
+
+    my $por_int;
+    if ($por_value =~ /^0x([0-9a-fA-F]+)$/) {
+        $por_int = hex($1);
+    } elsif ($por_value =~ /^[0-9]+$/) {
+        $por_int = $por_value;
+    } else {
+        return 'Check';
+    }
+
+    return ($por_int == $readback_int) ? 'Yes' : 'No';
 }
 
 ################################################################################

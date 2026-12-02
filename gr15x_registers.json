@@ -19,7 +19,30 @@
     "NV_PPWR_PMU_LPWR_PRIV_LEVEL_MASK"                       : "0x008f6438",
 
 
+    "NV_XPL_SHARED_PL_PAD_CTL_PRI_XPL_XCLK_CG"               : "0x00e40520",
+    "NV_XPL_SHARED_PL_PAD_CTL_PRI_XPL_XCLK_CG1"              : "0x00e40524",
+    "NV_XPL_SHARED_DL_TX_PRI_XPL_DL_TX_XCLK_CG1"             : "0x00e40300",
+    "NV_XPL_SHARED_DL_RX_PRI_XPL_DL_RX_XCLK_CG1"             : "0x00e40420",
+    "NV_XPL_SHARED_PL_LANES_PRI_XPL_PL_LANES_XCLK_CG1"       : "0x00e40810",
+    "NV_XPL_SHARED_DL_TL_TX_IF_PRI_XPL_DL_TL_TX_IF_XCLK_CG1" : "0x00e40980",
 
+    "NV_NVLPW_CTRL_CG_BLCG_0"                                : "0x02000044",
+    "NV_NVLPW_TREX_CG1_0"                                    : "0x0202e048",
+    "NV_NVLPW_TLW_CTRL_CG1_0"                                : "0x02028100",
+    "NV_NVLPW_RLW_CTRL_CG1_0"                                : "0x02020070",
+    "NV_NVLPW_MVB_TX_MVB_TX_CG1_0"                           : "0x02a00f30",
+    "NV_NVLPW_MVB_RX_MVB_RX_CG1_0"                           : "0x02a00b34",
+
+    "NV_NVLPW_CTRL_CG_BLCG_ALL"                              : "0x02900044",
+    "NV_NVLPW_TREX_CG1_ALL"                                  : "0x0292e048",
+    "NV_NVLPW_TLW_CTRL_CG1_ALL"                              : "0x02928100",
+    "NV_NVLPW_RLW_CTRL_CG1_ALL"                              : "0x02920070",
+    "NV_NVLPW_MVB_TX_MVB_TX_CG1_ALL"                         : "0x02a24f30",
+    "NV_NVLPW_MVB_RX_MVB_RX_CG1_ALL"                         : "0x02a24b34",
+    "NV_GIN_PRI_GIN_CG_ALL"                                  : "0x02d06a28",
+    "NV_GIN_PRI_GIN_CG1_ALL"                                 : "0x02d06a2c",
+    "NV_PERF_PMMROUTER_PERFMON_CG2_SECURE"                   : "0x001B209C",
+    "NV_PERF_PMMROUTER_PROFILING_CG2_SECURE"                 : "0x001B2090",
 
 
     "NV_PPWR_PMU_GATE_CTRL_0"                                : "0x008f7b00",

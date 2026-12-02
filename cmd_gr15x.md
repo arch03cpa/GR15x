@@ -472,8 +472,8 @@ Notes
                           GR15x Command Reference
 ================================================================================
 
-Note: GR15x shares the same engine set as GR10x but does NOT have PCIe or
-NVLink clock gating controls. All commands below use --chip gr15x.
+Note: GR15x shares the same engine set as GR10x, including PCIe and NVLink
+clock gating controls. All commands below use --chip gr15x.
 
 --------------------------------------------------------------------------------
 Register Operations
@@ -494,7 +494,17 @@ BLCG/SLCG Readback CSV Export
   extract the requested bits, and export CSV rows.
 
   Output columns:
-    register name, bits, POR value, readback value, whole value
+    register name, bits, POR value, readback value, whole value, Comment, Matching
+
+  Comment:
+    If whole value matches 0xbadf****, Comment is:
+    0xbadf value found, cannot be read, please manually check
+
+  Matching:
+    Compares POR value against readback value (numeric comparison)
+    Yes    - POR value and readback value match
+    No     - POR value and readback value differ
+    Check  - Register could not be read (0xbadf) or POR value is NA
 
   Read BLCG list from blcg.sh:
     perl lpe.pl --chip gr15x --Feature blcgRead
@@ -675,14 +685,43 @@ All Engines Clock Gating
   perl lpe.pl --chip gr15x --Feature regControl --args ELCG_ALL disable
   perl lpe.pl --chip gr15x --Feature regControl --args ELCG_ALL read
 
+PCIe Block-Level Clock Gating
+  perl lpe.pl --chip gr15x --Feature regControl --args PCIE_BLCG enable
+  perl lpe.pl --chip gr15x --Feature regControl --args PCIE_BLCG disable
+  perl lpe.pl --chip gr15x --Feature regControl --args PCIE_BLCG read
+
+PCIe Second-Level Clock Gating
+  perl lpe.pl --chip gr15x --Feature regControl --args PCIE_SLCG enable
+  perl lpe.pl --chip gr15x --Feature regControl --args PCIE_SLCG disable
+  perl lpe.pl --chip gr15x --Feature regControl --args PCIE_SLCG read
+
+NVLink Block-Level Clock Gating (link 0)
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_BLCG_0 enable
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_BLCG_0 disable
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_BLCG_0 read
+
+NVLink Second-Level Clock Gating (link 0)
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_SLCG_0 enable
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_SLCG_0 disable
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_SLCG_0 read
+
+NVLink Block-Level Clock Gating (all links)
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_BLCG_ALL enable
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_BLCG_ALL disable
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_BLCG_ALL read
+
+NVLink Second-Level Clock Gating (all links)
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_SLCG_ALL enable
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_SLCG_ALL disable
+  perl lpe.pl --chip gr15x --Feature regControl --args NVLINK_SLCG_ALL read
+
 Multiple Register Control Operations
   perl lpe.pl --chip gr15x --Feature regControl --args NVDCLK_SD enable ELCG_GR enable
   perl lpe.pl --chip gr15x --Feature regControl --args ELCG_NVDEC_0 disable ELCG_NVJPG_0 disable ELCG_COPY_0 disable
-  perl lpe.pl --chip gr15x --Feature regControl --args ELCG_ALL enable
+  perl lpe.pl --chip gr15x --Feature regControl --args ELCG_ALL enable NVLINK_SLCG_ALL enable
+  perl lpe.pl --chip gr15x --Feature regControl --args PCIE_BLCG enable PCIE_SLCG enable
 
-Note: GR15x does NOT support PCIe (PCIE_BLCG, PCIE_SLCG) or NVLink
-      (NVLINK_BLCG_0, NVLINK_SLCG_0, NVLINK_BLCG_ALL, NVLINK_SLCG_ALL)
-      clock gating controls. Use GR10x for those features.
+Note: GR15x does NOT support ELCG_ALL_dual. Use GR10x for that feature.
 
 
 --------------------------------------------------------------------------------
@@ -825,12 +864,6 @@ Supported Features (both chips):
   - regControl (NVDCLK_SD, ELCG_GR, ELCG_OFA, ELCG_COPY, ELCG_NVDEC, ELCG_NVJPG, ELCG_ALL)
   - regThreshold (all engine thresholds)
   - engResidency (all engines: GR, NVDEC 0-7, NVJPG 0-7, CE 0-19, OFA 0-1, SEC)
-
-GR10x Only (NOT available on GR15x):
-  - PCIE_BLCG / PCIE_SLCG controls
-  - NVLINK_BLCG_0 / NVLINK_SLCG_0 controls
-  - NVLINK_BLCG_ALL / NVLINK_SLCG_ALL controls
-  - ELCG_ALL_dual (dual die mode)
 
 
 ================================================================================
